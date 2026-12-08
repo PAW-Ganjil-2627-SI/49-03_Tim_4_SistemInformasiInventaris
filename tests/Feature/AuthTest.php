@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\User;
-use App\Models\Vendor;
+use App\Auth\User;
+use App\Vendor\Vendor;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
@@ -30,21 +30,25 @@ class AuthTest extends TestCase
     public function test_user_can_register(): void
     {
         $response = $this->post('/register', [
-            'name'                  => 'Budi Mahasiswa',
-            'email'                 => 'budi@kampus.ac.id',
-            'password'              => 'rahasia123',
+            'name' => 'Budi Mahasiswa',
+            'email' => 'budi@kampus.ac.id',
+            'role' => 'admin',
+            'password' => 'rahasia123',
             'password_confirmation' => 'rahasia123',
         ]);
 
         $response->assertRedirect('/vendors');
         $this->assertAuthenticated();
         $this->assertDatabaseHas('users', [
-            'name'  => 'Budi Mahasiswa',
+            'name' => 'Budi Mahasiswa',
             'email' => 'budi@kampus.ac.id',
+            'role' => 'guest',
         ]);
 
         $user = User::where('email', 'budi@kampus.ac.id')->first();
         $this->assertTrue(Hash::check('rahasia123', $user->password));
+        $this->assertFalse($user->isAdmin());
+        $this->assertTrue($user->isGuest());
     }
 
     public function test_register_fails_when_email_taken_or_password_mismatch(): void
@@ -52,9 +56,9 @@ class AuthTest extends TestCase
         User::factory()->create(['email' => 'sudah@ada.com']);
 
         $response = $this->post('/register', [
-            'name'                  => 'Andi',
-            'email'                 => 'sudah@ada.com',
-            'password'              => '123456',
+            'name' => 'Andi',
+            'email' => 'sudah@ada.com',
+            'password' => '123456',
             'password_confirmation' => '654321',
         ]);
 
@@ -65,12 +69,12 @@ class AuthTest extends TestCase
     public function test_user_can_login_with_valid_credentials(): void
     {
         $user = User::factory()->create([
-            'email'    => 'staff@gudang.com',
+            'email' => 'staff@gudang.com',
             'password' => Hash::make('password123'),
         ]);
 
         $response = $this->post('/login', [
-            'email'    => 'staff@gudang.com',
+            'email' => 'staff@gudang.com',
             'password' => 'password123',
         ]);
 
@@ -81,14 +85,14 @@ class AuthTest extends TestCase
     public function test_user_redirected_to_intended_url_after_login(): void
     {
         $user = User::factory()->create([
-            'email'    => 'staff@gudang.com',
+            'email' => 'staff@gudang.com',
             'password' => Hash::make('password123'),
         ]);
 
         $this->get('/vendors/create')->assertRedirect('/login');
 
         $response = $this->post('/login', [
-            'email'    => 'staff@gudang.com',
+            'email' => 'staff@gudang.com',
             'password' => 'password123',
         ]);
 
@@ -99,12 +103,12 @@ class AuthTest extends TestCase
     public function test_user_cannot_login_with_wrong_password(): void
     {
         User::factory()->create([
-            'email'    => 'staff@gudang.com',
+            'email' => 'staff@gudang.com',
             'password' => Hash::make('password123'),
         ]);
 
         $response = $this->from('/login')->post('/login', [
-            'email'    => 'staff@gudang.com',
+            'email' => 'staff@gudang.com',
             'password' => 'salah-banget',
         ]);
 
@@ -134,18 +138,18 @@ class AuthTest extends TestCase
     public function test_guest_cannot_mutate_vendor_data(): void
     {
         $vendor = Vendor::create([
-            'code'                    => 'VND-999',
-            'name'                    => 'PT Test Auth',
-            'office_address'          => 'Jl. Merdeka',
-            'email'                   => 'test@vendor.com',
-            'phone'                   => '021-111111',
-            'tax_id'                  => '01.000.000.0-000.000',
+            'code' => 'VND-999',
+            'name' => 'PT Test Auth',
+            'office_address' => 'Jl. Merdeka',
+            'email' => 'test@vendor.com',
+            'phone' => '021-111111',
+            'tax_id' => '01.000.000.0-000.000',
             'business_license_number' => '1234567890',
-            'status'                  => 'active',
-            'pic_name'                => 'Ani',
-            'pic_position'            => 'Staff',
-            'pic_email'               => 'ani@vendor.com',
-            'pic_phone'               => '08123456789',
+            'status' => 'active',
+            'pic_name' => 'Ani',
+            'pic_position' => 'Staff',
+            'pic_email' => 'ani@vendor.com',
+            'pic_phone' => '08123456789',
         ]);
 
         $this->post('/vendors', [])->assertRedirect('/login');
@@ -157,13 +161,13 @@ class AuthTest extends TestCase
     public function test_login_with_remember_me_sets_remember_token(): void
     {
         $user = User::factory()->create([
-            'email'         => 'ingat@gudang.com',
-            'password'      => Hash::make('password123'),
+            'email' => 'ingat@gudang.com',
+            'password' => Hash::make('password123'),
             'remember_token' => null,
         ]);
 
         $response = $this->post('/login', [
-            'email'    => 'Ingat@Gudang.com',
+            'email' => 'Ingat@Gudang.com',
             'password' => 'password123',
             'remember' => '1',
         ]);
@@ -178,9 +182,9 @@ class AuthTest extends TestCase
         config(['alur.auto_login_setelah_register' => false]);
 
         $response = $this->post('/register', [
-            'name'                  => 'Siti Mahasiswi',
-            'email'                 => 'siti@kampus.ac.id',
-            'password'              => 'rahasia123',
+            'name' => 'Siti Mahasiswi',
+            'email' => 'siti@kampus.ac.id',
+            'password' => 'rahasia123',
             'password_confirmation' => 'rahasia123',
         ]);
 
@@ -188,7 +192,7 @@ class AuthTest extends TestCase
         $response->assertSessionHas('success', 'Akun berhasil dibuat, silakan login.');
         $this->assertGuest();
         $this->assertDatabaseHas('users', [
-            'name'  => 'Siti Mahasiswi',
+            'name' => 'Siti Mahasiswi',
             'email' => 'siti@kampus.ac.id',
         ]);
     }

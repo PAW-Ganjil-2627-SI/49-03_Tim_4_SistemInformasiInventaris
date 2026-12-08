@@ -224,6 +224,36 @@
             border: 1px solid #3a3a3a;
             vertical-align: top;
         }
+
+        .role-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 8px;
+            text-transform: uppercase;
+        }
+
+        .role-admin {
+            background-color: #1565c0;
+            color: #e3f2fd;
+        }
+
+        .role-guest {
+            background-color: #424242;
+            color: #e0e0e0;
+        }
+
+        .alert-info {
+            background-color: #1e3a5f;
+            color: #bbdefb;
+            padding: 10px 14px;
+            border-radius: 5px;
+            margin-bottom: 16px;
+            border: 1px solid #2b5282;
+            font-size: 13px;
+        }
     </style>
 </head>
 <body>
@@ -238,7 +268,12 @@
 
         @auth
             <div class="auth-bar">
-                <span>Login sebagai: <strong>{{ Auth::user()->name }}</strong></span>
+                <span>
+                    Login sebagai: <strong>{{ Auth::user()->name }}</strong>
+                    <span class="role-badge {{ Auth::user()->isAdmin() ? 'role-admin' : 'role-guest' }}">
+                        {{ Auth::user()->isAdmin() ? 'Admin' : 'Guest' }}
+                    </span>
+                </span>
                 <form action="{{ route('logout') }}" method="POST" style="display: inline-block;">
                     @csrf
                     <button type="submit" class="btn btn-cancel btn-sm">Logout</button>

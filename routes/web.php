@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\VendorController;
+use App\Auth\AuthController;
+use App\Vendor\VendorController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('cek.guest')->group(function () {
@@ -13,10 +13,18 @@ Route::middleware('cek.guest')->group(function () {
 
 Route::middleware('cek.login')->group(function () {
     Route::get('/', [VendorController::class, 'index'])->name('home');
-    Route::resource('vendors', VendorController::class)->except(['show']);
+    Route::get('/vendors', [VendorController::class, 'index'])->name('vendors.index');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    // Backwards compatibility for old native PHP link
+    Route::middleware('cek.admin')->group(function () {
+        Route::get('/vendors/create', [VendorController::class, 'create'])->name('vendors.create');
+        Route::post('/vendors', [VendorController::class, 'store'])->name('vendors.store');
+        Route::get('/vendors/{vendor}/edit', [VendorController::class, 'edit'])->name('vendors.edit');
+        Route::put('/vendors/{vendor}', [VendorController::class, 'update'])->name('vendors.update');
+        Route::patch('/vendors/{vendor}', [VendorController::class, 'update']);
+        Route::delete('/vendors/{vendor}', [VendorController::class, 'destroy'])->name('vendors.destroy');
+    });
+
     Route::get('/B_ModulVendorDanSupplier.php', function () {
         return redirect()->route('vendors.index');
     });
