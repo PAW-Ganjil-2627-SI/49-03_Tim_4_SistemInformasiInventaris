@@ -2,6 +2,7 @@
 
 use App\Auth\AuthController;
 use App\Http\Controllers\BarangController;
+use App\Http\Controllers\KendaraanController;
 use App\Http\Controllers\RakController;
 use App\Vendor\VendorController;
 use Illuminate\Support\Facades\Route;
@@ -53,4 +54,14 @@ Route::middleware('cek.login')->group(function () {
     Route::delete('/rak/{kode}', [RakController::class, 'destroy'])
         ->middleware('role:admin')
         ->name('rak.destroy');
+
+    // Modul D: Armada Operasional
+    Route::get('/kendaraan', [KendaraanController::class, 'index'])->name('kendaraan.index');
+    Route::middleware('role:admin,staff')->group(function () {
+        Route::get('/kendaraan/tambah', [KendaraanController::class, 'create'])->name('kendaraan.create');
+        Route::post('/kendaraan', [KendaraanController::class, 'store'])->name('kendaraan.store');
+        Route::get('/kendaraan/edit/{id}', [KendaraanController::class, 'edit'])->name('kendaraan.edit');
+        Route::put('/kendaraan/{id}', [KendaraanController::class, 'update'])->name('kendaraan.update');
+        Route::delete('/kendaraan/{id}', [KendaraanController::class, 'destroy'])->name('kendaraan.destroy');
+    });
 });

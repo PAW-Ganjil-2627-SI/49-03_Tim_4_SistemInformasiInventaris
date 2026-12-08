@@ -351,6 +351,9 @@
                 <a href="{{ route('rak.index') }}" class="{{ request()->routeIs('rak.*') ? 'active' : '' }}">
                     Zona &amp; Rak Gudang
                 </a>
+                <a href="{{ route('kendaraan.index') }}" class="{{ request()->routeIs('kendaraan.*') ? 'active' : '' }}">
+                    Armada Operasional
+                </a>
             </nav>
         @endauth
 

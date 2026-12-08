@@ -11,12 +11,12 @@ class KendaraanController extends Controller
     {
         $data = Kendaraan::all();
 
-        return view('index', compact('data'));
+        return view('kendaraan.index', compact('data'));
     }
 
     public function create()
     {
-        return view('form');
+        return view('kendaraan.form');
     }
 
     public function store(Request $request)
@@ -37,14 +37,14 @@ class KendaraanController extends Controller
             'perawatan_terakhir'
         ]));
 
-        return redirect()->route('kendaraan.index');
+        return redirect()->route('kendaraan.index')->with('success', 'Kendaraan berhasil ditambahkan.');
     }
 
     public function edit($id)
     {
         $kendaraan = Kendaraan::findOrFail($id);
 
-        return view('form', compact('kendaraan'));
+        return view('kendaraan.form', compact('kendaraan'));
     }
 
     public function update(Request $request, $id)
@@ -67,13 +67,13 @@ class KendaraanController extends Controller
             'perawatan_terakhir'
         ]));
 
-        return redirect()->route('kendaraan.index');
+        return redirect()->route('kendaraan.index')->with('success', 'Kendaraan berhasil diperbarui.');
     }
 
     public function destroy($id)
     {
         Kendaraan::findOrFail($id)->delete();
 
-        return redirect()->route('kendaraan.index');
+        return redirect()->route('kendaraan.index')->with('success', 'Kendaraan berhasil dihapus.');
     }
 }
