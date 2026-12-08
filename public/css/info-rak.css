@@ -1,0 +1,170 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #1c1c1c;
+    color: #f0f0f0;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+body::before {
+    content: "Sistem Informasi Inventaris Gudang";
+    font-size: 20px;
+    font-weight: bold;
+    border-left: 5px solid #5a9e0f;
+    padding-left: 12px;
+    margin-bottom: 24px;
+}
+
+.userbar {
+    order: -1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: #bbbbbb;
+    margin-bottom: 18px;
+}
+.userbar form {
+    margin: 0;
+}
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    background: #5a9e0f;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.tombol-logout {
+    background: none;
+    color: #e5484d;
+    border: 1px solid #e5484d;
+    padding: 5px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+}
+.tombol-logout:hover {
+    background: #e5484d;
+    color: white;
+}
+
+h1 {
+    font-size: 24px;
+    margin: 0 0 4px 0;
+    color: white;
+}
+p.inpo {
+    font-size: 13px;
+    color: #999999;
+    margin: 0 0 16px 0;
+}
+
+a.klik {
+    align-self: flex-start;
+    background: #5a9e0f;
+    color: white;
+    padding: 9px 16px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 4px;
+    margin-bottom: 16px;
+}
+a.klik:hover {
+    background: #4a8a0a;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background-color: #262626;
+}
+th, td {
+    border-bottom: 1px solid #383838;
+    padding: 12px;
+    text-align: left;
+    font-size: 13px;
+    color: #f0f0f0;
+}
+th {
+    background-color: #151515;
+    border-bottom: 2px solid #5a9e0f;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+tr:nth-child(even) td {
+    background-color: #2d2d2d;
+}
+tr:hover td {
+    background-color: #353535;
+}
+td.aksi {
+    white-space: nowrap;
+}
+
+.tombol-edit, .tombol-hapus {
+    display: inline-block;
+    background: none;
+    box-shadow: none;
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin-right: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+}
+.tombol-edit {
+    color: #4a90e2;
+    border: 1px solid #4a90e2;
+}
+.tombol-hapus {
+    color: #e5484d;
+    border: 1px solid #e5484d !important;
+}
+.tombol-edit:hover {
+    background: #4a90e2;
+    color: white;
+    transform: none;
+    box-shadow: none;
+}
+.tombol-hapus:hover {
+    background: #e5484d;
+    color: white;
+    transform: none;
+    box-shadow: none;
+}
+
+.hampirbanget, .adakok, .sayangnyapenuh {
+    text-align: center;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: white;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: calc(100% - 24px) 24px;
+}
+.adakok {
+    background-image: linear-gradient(#2f9e44, #2f9e44);
+}
+.hampirbanget {
+    background-image: linear-gradient(#e8890c, #e8890c);
+}
+.sayangnyapenuh {
+    background-image: linear-gradient(#d63939, #d63939);
+}
+
+.hanya-lihat {
+    color: #999999;
+    font-size: 12px;
+}
