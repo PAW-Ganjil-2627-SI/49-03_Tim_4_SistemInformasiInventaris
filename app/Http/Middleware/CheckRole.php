@@ -12,10 +12,10 @@ class CheckRole
         $user = $request->user();
 
         if (! $user) {
-            return redirect()->route('login');
+            return redirect()->route(config('alur.jika_belum_login', 'login'));
         }
 
-        if (! in_array($user->role, $roles)) {
+        if (! $user->hasRole(...$roles)) {
             abort(403, 'Role "' . $user->role . '" tidak punya akses ke fitur ini.');
         }
 

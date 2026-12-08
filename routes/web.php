@@ -1,10 +1,10 @@
 <?php
 
 use App\Auth\AuthController;
+use App\Http\Controllers\BarangController;
+use App\Http\Controllers\RakController;
 use App\Vendor\VendorController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\RakController;
 
 Route::middleware('cek.guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -15,9 +15,10 @@ Route::middleware('cek.guest')->group(function () {
 
 Route::middleware('cek.login')->group(function () {
     Route::get('/', [VendorController::class, 'index'])->name('home');
-    Route::get('/vendors', [VendorController::class, 'index'])->name('vendors.index');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+    // Modul B: Vendor & Supplier
+    Route::get('/vendors', [VendorController::class, 'index'])->name('vendors.index');
     Route::middleware('cek.admin')->group(function () {
         Route::get('/vendors/create', [VendorController::class, 'create'])->name('vendors.create');
         Route::post('/vendors', [VendorController::class, 'store'])->name('vendors.store');
@@ -26,28 +27,29 @@ Route::middleware('cek.login')->group(function () {
         Route::patch('/vendors/{vendor}', [VendorController::class, 'update']);
         Route::delete('/vendors/{vendor}', [VendorController::class, 'destroy'])->name('vendors.destroy');
     });
-
     Route::get('/B_ModulVendorDanSupplier.php', function () {
         return redirect()->route('vendors.index');
     });
-});
-Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.proses');
-});
 
-Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+    // Modul A: Katalog Barang
+    Route::get('/barang', [BarangController::class, 'index'])->name('barang.index');
+    Route::middleware('role:admin,staff')->group(function () {
+        Route::get('/barang/create', [BarangController::class, 'create'])->name('barang.create');
+        Route::post('/barang', [BarangController::class, 'store'])->name('barang.store');
+        Route::get('/barang/{barang}/edit', [BarangController::class, 'edit'])->name('barang.edit');
+        Route::put('/barang/{barang}', [BarangController::class, 'update'])->name('barang.update');
+        Route::patch('/barang/{barang}', [BarangController::class, 'update']);
+        Route::delete('/barang/{barang}', [BarangController::class, 'destroy'])->name('barang.destroy');
+    });
 
-Route::middleware('auth')->group(function () {
+    // Modul C: Zona & Rak Gudang
     Route::get('/rak', [RakController::class, 'index'])->name('rak.index');
-
     Route::middleware('role:admin,staff')->group(function () {
         Route::get('/rak/tambah', [RakController::class, 'create'])->name('rak.create');
         Route::post('/rak', [RakController::class, 'store'])->name('rak.store');
         Route::get('/rak/{kode}/edit', [RakController::class, 'edit'])->name('rak.edit');
         Route::put('/rak/{kode}', [RakController::class, 'update'])->name('rak.update');
     });
-
     Route::delete('/rak/{kode}', [RakController::class, 'destroy'])
         ->middleware('role:admin')
         ->name('rak.destroy');

@@ -4,28 +4,21 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateRaksTable extends Migration
+return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
-    public function up()
+    public function up(): void
     {
-        Schema::create('raks', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+        Schema::create('rak', function (Blueprint $table) {
+            $table->string('kode', 10)->primary();
+            $table->string('lorong', 50);
+            $table->unsignedInteger('kapasitas');
+            $table->unsignedInteger('terisi')->default(0);
+            $table->string('tipe', 50);
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
+    public function down(): void
     {
-        Schema::dropIfExists('raks');
+        Schema::dropIfExists('rak');
     }
-}
+};

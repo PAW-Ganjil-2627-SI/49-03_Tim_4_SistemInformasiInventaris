@@ -1,65 +1,78 @@
 @php
     $edit = $rak !== null;
 @endphp
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $edit ? 'Edit' : 'Tambah' }} Lorong dan Rak</title>
-    <link rel="stylesheet" href="{{ asset('css/form-rak.css') }}">
-</head>
-<body>
-    <a class="balik" href="{{ route('rak.index') }}">Kembali ke Daftar</a>
 
-    <form action="{{ $edit ? route('rak.update', $rak->kode) : route('rak.store') }}" method="POST">
-        @if ($edit)
-        <h1>Edit Rak</h1>
-        <p>Ubah Data Rak {{ $rak->kode }}</p>
-    @else
-        <h1>Tambah Rak Baru</h1>
-        <p>Isi Lokasi Lorong dan Kapasitas Rak</p>
-    @endif
-        @csrf
-        @if ($edit)
-            @method('PUT')
-        @endif
+@extends('layouts.app')
 
-        <label for="kode">Kode Rak</label>
-        <input type="text" id="kode" name="kode" placeholder="cth: A104"
-               value="{{ old('kode', $rak->kode ?? '') }}" {{ $edit ? 'readonly' : '' }}>
-        <span style="color: red;">{{ $errors->first('kode') }}</span>
+@section('title', ($edit ? 'Edit' : 'Tambah') . ' Lorong dan Rak')
 
-        <label for="lorong">Lorong</label>
-        <select id="lorong" name="lorong">
-            <option value="">-- Pilih --</option>
-            @foreach (['Lorong A', 'Lorong B', 'Lorong C'] as $l)
-                <option value="{{ $l }}" {{ old('lorong', $rak->lorong ?? '') == $l ? 'selected' : '' }}>{{ $l }}</option>
-            @endforeach
-        </select>
-        <span style="color: red;">{{ $errors->first('lorong') }}</span>
+@section('content')
+    <div class="form-container">
+        <h2>{{ $edit ? 'Edit Rak ' . $rak->kode : 'Tambah Rak Baru' }}</h2>
 
-        <label for="kapasitas">Kapasitas (Kg)</label>
-        <input type="number" id="kapasitas" name="kapasitas" placeholder="1000" min="0"
-               value="{{ old('kapasitas', $rak->kapasitas ?? '') }}">
-        <span style="color: red;">{{ $errors->first('kapasitas') }}</span>
+        <form action="{{ $edit ? route('rak.update', $rak->kode) : route('rak.store') }}" method="POST">
+            @csrf
+            @if ($edit)
+                @method('PUT')
+            @endif
 
-        <label for="terisi">Terisi Saat Ini (Kg)</label>
-        <input type="number" id="terisi" name="terisi" placeholder="0" min="0"
-               value="{{ old('terisi', $rak->terisi ?? '') }}">
-        <span style="color: red;">{{ $errors->first('terisi') }}</span>
+            <div class="form-group">
+                <label for="kode">Kode Rak</label>
+                <input type="text" id="kode" name="kode" class="form-control" placeholder="cth: A104"
+                       value="{{ old('kode', $rak->kode ?? '') }}" {{ $edit ? 'readonly' : 'required' }}>
+                @error('kode')
+                    <div class="field-error">{{ $message }}</div>
+                @enderror
+            </div>
 
-        <label for="tipe">Tipe Rak</label>
-        <select id="tipe" name="tipe">
-            <option value="">-- Pilih --</option>
-            @foreach (['Pallet Rack', 'Shelving', 'Cold Storage'] as $t)
-                <option value="{{ $t }}" {{ old('tipe', $rak->tipe ?? '') == $t ? 'selected' : '' }}>{{ $t }}</option>
-            @endforeach
-        </select>
-        <span style="color: red;">{{ $errors->first('tipe') }}</span>
+            <div class="form-group">
+                <label for="lorong">Lorong</label>
+                <select id="lorong" name="lorong" class="form-control" required>
+                    <option value="">-- Pilih --</option>
+                    @foreach (['Lorong A', 'Lorong B', 'Lorong C'] as $l)
+                        <option value="{{ $l }}" {{ old('lorong', $rak->lorong ?? '') == $l ? 'selected' : '' }}>{{ $l }}</option>
+                    @endforeach
+                </select>
+                @error('lorong')
+                    <div class="field-error">{{ $message }}</div>
+                @enderror
+            </div>
 
-        <button type="button" class="batal" onclick="window.location.href='{{ route('rak.index') }}'">Batal</button>
-        <button type="submit" class="simpan">Simpan</button>
-    </form>
-</body>
-</html>
+            <div class="form-group">
+                <label for="kapasitas">Kapasitas (Kg)</label>
+                <input type="number" id="kapasitas" name="kapasitas" class="form-control" placeholder="1000" min="1"
+                       value="{{ old('kapasitas', $rak->kapasitas ?? '') }}" required>
+                @error('kapasitas')
+                    <div class="field-error">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="form-group">
+                <label for="terisi">Terisi Saat Ini (Kg)</label>
+                <input type="number" id="terisi" name="terisi" class="form-control" placeholder="0" min="0"
+                       value="{{ old('terisi', $rak->terisi ?? '') }}" required>
+                @error('terisi')
+                    <div class="field-error">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="form-group">
+                <label for="tipe">Tipe Rak</label>
+                <select id="tipe" name="tipe" class="form-control" required>
+                    <option value="">-- Pilih --</option>
+                    @foreach (['Pallet Rack', 'Shelving', 'Cold Storage'] as $t)
+                        <option value="{{ $t }}" {{ old('tipe', $rak->tipe ?? '') == $t ? 'selected' : '' }}>{{ $t }}</option>
+                    @endforeach
+                </select>
+                @error('tipe')
+                    <div class="field-error">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button type="submit" class="btn btn-save">Simpan</button>
+                <a href="{{ route('rak.index') }}" class="btn btn-cancel">Batal</a>
+            </div>
+        </form>
+    </div>
+@endsection

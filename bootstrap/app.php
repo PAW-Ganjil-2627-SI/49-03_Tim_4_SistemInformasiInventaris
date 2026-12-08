@@ -4,6 +4,7 @@ use App\Auth\CekAdmin;
 use App\Auth\CekApiToken;
 use App\Auth\CekGuest;
 use App\Auth\CekLogin;
+use App\Http\Middleware\CheckRole;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -22,6 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'cek.guest' => CekGuest::class,
             'cek.api'   => CekApiToken::class,
             'cek.admin' => CekAdmin::class,
+            'role'      => CheckRole::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

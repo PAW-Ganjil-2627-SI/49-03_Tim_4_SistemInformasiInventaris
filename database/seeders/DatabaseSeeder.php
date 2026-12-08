@@ -23,6 +23,15 @@ class DatabaseSeeder extends Seeder
         );
 
         User::updateOrCreate(
+            ['email' => 'staff@gudang.com'],
+            [
+                'name' => 'Staff Gudang',
+                'role' => User::ROLE_STAFF,
+                'password' => Hash::make('password'),
+            ]
+        );
+
+        User::updateOrCreate(
             ['email' => 'guest@gudang.com'],
             [
                 'name' => 'Guest',

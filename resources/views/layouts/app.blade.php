@@ -240,9 +240,67 @@
             color: #e3f2fd;
         }
 
+        .role-staff {
+            background-color: #2e7d32;
+            color: #e8f5e9;
+        }
+
         .role-guest {
             background-color: #424242;
             color: #e0e0e0;
+        }
+
+        .module-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .module-nav a {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            background-color: #292828;
+            color: #cccccc;
+            border: 1px solid #3a3a3a;
+        }
+
+        .module-nav a:hover {
+            background-color: #353434;
+            color: #ffffff;
+        }
+
+        .module-nav a.active {
+            background-color: #0288d1;
+            color: #ffffff;
+            border-color: #0288d1;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-tersedia {
+            background-color: #1b5e20;
+            color: #c8e6c9;
+        }
+
+        .status-hampir {
+            background-color: #e65100;
+            color: #ffe0b2;
+        }
+
+        .status-penuh {
+            background-color: #7f1d1d;
+            color: #ffcdd2;
         }
 
         .alert-info {
@@ -270,8 +328,11 @@
             <div class="auth-bar">
                 <span>
                     Login sebagai: <strong>{{ Auth::user()->name }}</strong>
-                    <span class="role-badge {{ Auth::user()->isAdmin() ? 'role-admin' : 'role-guest' }}">
-                        {{ Auth::user()->isAdmin() ? 'Admin' : 'Guest' }}
+                    @php
+                        $roleClass = Auth::user()->isAdmin() ? 'role-admin' : (Auth::user()->isStaff() ? 'role-staff' : 'role-guest');
+                    @endphp
+                    <span class="role-badge {{ $roleClass }}">
+                        {{ ucfirst(Auth::user()->role ?? 'guest') }}
                     </span>
                 </span>
                 <form action="{{ route('logout') }}" method="POST" style="display: inline-block;">
@@ -279,13 +340,25 @@
                     <button type="submit" class="btn btn-cancel btn-sm">Logout</button>
                 </form>
             </div>
+
+            <nav class="module-nav" aria-label="Navigasi Modul">
+                <a href="{{ route('vendors.index') }}" class="{{ request()->routeIs('vendors.*') || request()->routeIs('home') ? 'active' : '' }}">
+                    Vendor &amp; Supplier
+                </a>
+                <a href="{{ route('barang.index') }}" class="{{ request()->routeIs('barang.*') ? 'active' : '' }}">
+                    Katalog Barang
+                </a>
+                <a href="{{ route('rak.index') }}" class="{{ request()->routeIs('rak.*') ? 'active' : '' }}">
+                    Zona &amp; Rak Gudang
+                </a>
+            </nav>
         @endauth
 
         <hr class="divider">
 
-        @if (session('success'))
+        @if (session('success') || session('sukses'))
             <div class="alert-success">
-                {{ session('success') }}
+                {{ session('success') ?? session('sukses') }}
             </div>
         @endif
 

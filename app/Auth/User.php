@@ -17,6 +17,8 @@ class User extends Authenticatable
 
     public const ROLE_ADMIN = 'admin';
 
+    public const ROLE_STAFF = 'staff';
+
     public const ROLE_GUEST = 'guest';
 
     protected static function newFactory(): UserFactory
@@ -29,9 +31,23 @@ class User extends Authenticatable
         return $this->role === self::ROLE_ADMIN;
     }
 
+    public function isStaff(): bool
+    {
+        return $this->role === self::ROLE_STAFF;
+    }
+
     public function isGuest(): bool
     {
         return $this->role === self::ROLE_GUEST;
+    }
+
+    public function hasRole(string ...$roles): bool
+    {
+        if (in_array($this->role, $roles, true)) {
+            return true;
+        }
+
+        return in_array('viewer', $roles, true) && $this->isGuest();
     }
 
     protected function casts(): array
