@@ -4,7 +4,7 @@ use App\Auth\CekAdmin;
 use App\Auth\CekApiToken;
 use App\Auth\CekGuest;
 use App\Auth\CekLogin;
-use App\Http\Middleware\CheckRole;
+use App\Auth\CheckRole;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;

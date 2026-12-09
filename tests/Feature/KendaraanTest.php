@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Auth\User;
-use App\Models\Kendaraan;
+use App\Kendaraan\Kendaraan;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

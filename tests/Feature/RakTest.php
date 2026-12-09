@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Auth\User;
-use App\Models\Rak;
+use App\Rak\Rak;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

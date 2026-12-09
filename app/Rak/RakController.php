@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Rak;
 
-use App\Models\Rak;
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
 class RakController extends Controller

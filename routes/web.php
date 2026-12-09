@@ -1,9 +1,9 @@
 <?php
 
 use App\Auth\AuthController;
-use App\Http\Controllers\BarangController;
-use App\Http\Controllers\KendaraanController;
-use App\Http\Controllers\RakController;
+use App\Barang\BarangController;
+use App\Kendaraan\KendaraanController;
+use App\Rak\RakController;
 use App\Vendor\VendorController;
 use Illuminate\Support\Facades\Route;
 

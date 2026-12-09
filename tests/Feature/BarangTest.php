@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Auth\User;
-use App\Models\Barang;
+use App\Barang\Barang;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
