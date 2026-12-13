@@ -46,3 +46,7 @@ Route::middleware(['ceklogin'])->group(function () {
     Route::post('/logout', [LoginController::class, 'logout'])
         ->name('logout');
 });
+
+Route::get('/api/kendaraan', function () {
+    return \App\Models\Kendaraan::all();
+});
