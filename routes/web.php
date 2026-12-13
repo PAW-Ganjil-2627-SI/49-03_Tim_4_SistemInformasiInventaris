@@ -65,3 +65,4 @@ Route::middleware('cek.login')->group(function () {
         Route::delete('/kendaraan/{id}', [KendaraanController::class, 'destroy'])->name('kendaraan.destroy');
     });
 });
+Route::get('/api/barang', function () {     return \App\Barang\Barang::all(); });
