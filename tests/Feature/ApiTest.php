@@ -85,13 +85,15 @@ class ApiTest extends TestCase
             ->assertJsonMissingPath('user.api_token');
     }
 
-    public function test_unauthenticated_access_to_vendors_returns_401(): void
+    public function test_public_read_and_unauthenticated_write_to_vendors_returns_401(): void
     {
-        $this->getJson('/api/vendors')
+        $this->getJson('/api/vendors')->assertStatus(200);
+
+        $this->postJson('/api/vendors', $this->sampleVendorPayload())
             ->assertStatus(401)
             ->assertJson(['message' => 'Token tidak valid atau belum login.']);
 
-        $this->getJson('/api/vendors', ['Authorization' => 'Bearer invalid-token'])
+        $this->postJson('/api/vendors', $this->sampleVendorPayload(), ['Authorization' => 'Bearer invalid-token'])
             ->assertStatus(401);
     }
 

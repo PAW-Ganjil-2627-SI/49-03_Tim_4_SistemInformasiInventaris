@@ -35,11 +35,15 @@ class ModulApiTest extends TestCase
         ]);
     }
 
-    public function test_unauthenticated_access_to_other_modules_returns_401(): void
+    public function test_public_read_and_unauthenticated_write_to_other_modules_returns_401(): void
     {
-        $this->getJson('/api/barang')->assertStatus(401);
-        $this->getJson('/api/rak')->assertStatus(401);
-        $this->getJson('/api/kendaraan')->assertStatus(401);
+        $this->getJson('/api/barang')->assertStatus(200);
+        $this->getJson('/api/rak')->assertStatus(200);
+        $this->getJson('/api/kendaraan')->assertStatus(200);
+
+        $this->postJson('/api/barang', [])->assertStatus(401);
+        $this->postJson('/api/rak', [])->assertStatus(401);
+        $this->postJson('/api/kendaraan', [])->assertStatus(401);
     }
 
     public function test_barang_api_crud_and_role_permissions(): void
