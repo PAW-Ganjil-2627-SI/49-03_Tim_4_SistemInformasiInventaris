@@ -12,11 +12,25 @@ class CheckRole
         $user = $request->user();
 
         if (! $user) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return response()->json([
+                    'message' => 'Token tidak valid atau belum login.',
+                ], 401);
+            }
+
             return redirect()->route(config('alur.jika_belum_login', 'login'));
         }
 
         if (! $user->hasRole(...$roles)) {
-            abort(403, 'Role "' . $user->role . '" tidak punya akses ke fitur ini.');
+            $message = 'Role "'.$user->role.'" tidak punya akses ke fitur ini.';
+
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return response()->json([
+                    'message' => $message,
+                ], 403);
+            }
+
+            abort(403, $message);
         }
 
         return $next($request);
